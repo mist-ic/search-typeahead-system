@@ -29,7 +29,6 @@ const btnTrending = document.getElementById('btn-trending');
 const trendingList = document.getElementById('trending-list');
 const statsToggle = document.getElementById('stats-toggle');
 const statsContent = document.getElementById('stats-content');
-const statsIcon = document.getElementById('stats-icon');
 const toast = document.getElementById('toast');
 
 // ---------------------------------------------------------------------------
@@ -321,7 +320,7 @@ function renderTrending(items) {
 statsToggle.addEventListener('click', function () {
     var isHidden = statsContent.hidden;
     statsContent.hidden = !isHidden;
-    statsIcon.classList.toggle('open', isHidden);
+    statsToggle.classList.toggle('open', isHidden);
 
     if (isHidden) {
         fetchStats();
