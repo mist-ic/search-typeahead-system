@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Typeahead</title>
+    <meta name="description" content="A search typeahead system with distributed caching and trending suggestions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Search Typeahead</h1>
+            <p class="subtitle">Distributed cache with consistent hashing</p>
+        </header>
+
+        <main>
+            <!-- Search -->
+            <div class="search-container">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Start typing to search..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <div id="loading-indicator" class="loading" hidden>
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <ul id="suggestions-list" class="suggestions" hidden></ul>
+                <div id="search-result" class="search-result" hidden></div>
+            </div>
+
+            <!-- Ranking Toggle -->
+            <div class="controls">
+                <div class="ranking-toggle">
+                    <span class="toggle-label">Ranking:</span>
+                    <button id="btn-basic" class="toggle-btn">Basic</button>
+                    <button id="btn-trending" class="toggle-btn active">Trending</button>
+                </div>
+            </div>
+
+            <!-- Trending Section -->
+            <section id="trending-section" class="trending-section">
+                <h2>Trending Now</h2>
+                <div id="trending-list" class="trending-grid"></div>
+            </section>
+
+            <!-- Stats Panel -->
+            <section id="stats-section" class="stats-section">
+                <div class="stats-header" id="stats-toggle">
+                    <h2>System Stats</h2>
+                    <span class="toggle-icon" id="stats-icon">+</span>
+                </div>
+                <div id="stats-content" class="stats-content" hidden>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-cache-hit-rate">-</div>
+                            <div class="stat-label">Cache Hit Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-p95">-</div>
+                            <div class="stat-label">p95 Latency</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-batch-reduction">-</div>
+                            <div class="stat-label">Write Reduction</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-trie-size">-</div>
+                            <div class="stat-label">Queries in Trie</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-searches">-</div>
+                            <div class="stat-label">Total Searches</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-db-writes">-</div>
+                            <div class="stat-label">DB Writes</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
