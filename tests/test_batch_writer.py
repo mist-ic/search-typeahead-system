@@ -259,9 +259,9 @@ class TestBatchWriterCacheInvalidation:
 
         asyncio.run(_run())
 
-        assert mock_cache.invalidate.call_count == 2
-        mock_cache.invalidate.assert_any_call("python")
-        mock_cache.invalidate.assert_any_call("java")
+        assert mock_cache.invalidate_for_query.call_count == 2
+        mock_cache.invalidate_for_query.assert_any_call("python")
+        mock_cache.invalidate_for_query.assert_any_call("java")
 
     def test_flush_without_cache_succeeds(self):
         """Flush works even when cache is None."""
