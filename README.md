@@ -1,33 +1,32 @@
-# Search Typeahead System
+# ⚡ Search Typeahead System
 
-A prefix-based search suggestion system with a distributed cache layer, trending searches using exponential decay scoring, and batch writes for reduced database pressure.
+![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)
+![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=flat&logo=redis&logoColor=white)
 
-## Architecture
+A high-performance prefix-based search suggestion system built with a custom distributed caching layer, exponential decay trending scores, and buffered batch writes to drastically reduce database pressure.
 
-```
-User types prefix
-       |
-       v
-[Frontend]  --- debounce 300ms --->  GET /suggest?q=prefix
-                                          |
-                                          v
-                                   [Consistent Hash Ring]
-                                    /        |        \
-                                   v         v         v
-                              [Redis-1]  [Redis-2]  [Redis-3]
-                                   \         |        /
-                                    \   cache miss   /
-                                     \       |      /
-                                      v      v     v
-                                   [Trie - pre-computed top-K]
-                                          |
-                                          v
-                                   [SQLite - WAL mode]
+## 📐 Architecture
 
-User submits search
-       |
-       v
-POST /search --> [Batch Writer Buffer] --> periodic flush --> SQLite + Trie update + Cache invalidation
+```mermaid
+graph TD
+    classDef default fill:#F9FAFB,stroke:#E5E7EB,stroke-width:2px,color:#1F2937
+    classDef primary fill:#EFF6FF,stroke:#3B82F6,stroke-width:2px,color:#1E3A8A,font-weight:bold
+    classDef storage fill:#FEFCE8,stroke:#EAB308,stroke-width:2px,color:#713F12,font-weight:bold
+
+    User([User Types 'iph']):::default -->|Debounced GET| API(FastAPI Server):::primary
+    API --> Hash{Consistent Hash Ring}:::default
+    Hash -->|MD5 Routing| Redis[(Redis Cluster x3)]:::storage
+    
+    Redis -- Hit --> Return[Return Cached Top-K]:::primary
+    Redis -- Miss --> Trie{In-Memory Trie}:::primary
+    
+    Trie -->|Walk Prefix| Precomputed[Return Precomputed Top-K]:::primary
+    Precomputed --> UpdateCache[Update Redis TTL]:::default
+    
+    UserSubmit([User Submits Search]):::default -->|POST /search| Buffer(Memory Buffer: Batch Writer):::primary
+    Buffer -->|Periodic 10s Flush| DB[(SQLite WAL Database)]:::storage
+    Buffer -->|Rebuild Affected Paths| Trie
 ```
 
 ### Components
