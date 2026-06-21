@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  redis-1:
+    image: redis:7-alpine
+    container_name: typeahead-redis-1
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 50mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+
+  redis-2:
+    image: redis:7-alpine
+    container_name: typeahead-redis-2
+    ports:
+      - "6380:6379"
+    command: redis-server --maxmemory 50mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+
+  redis-3:
+    image: redis:7-alpine
+    container_name: typeahead-redis-3
+    ports:
+      - "6381:6379"
+    command: redis-server --maxmemory 50mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
