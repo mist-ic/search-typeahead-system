@@ -25,10 +25,7 @@ env/
 Thumbs.db
 
 # Project data
-data/*.db
-data/*.gz
-data/*.csv
-data/raw/
+data/
 
 # Logs
 *.log
